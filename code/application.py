@@ -7,7 +7,7 @@ from fit_parameters import cohort_analysis, get_survival_times_application
 from utils import NumpyEncoder
 
 
-data_path = 'ifmdfci_preprocessed.json'
+data_path = '../data/ifmdfci_preprocessed.json'
 with open(data_path, 'r') as f:
     data = json.load(f)
 # fit parameters

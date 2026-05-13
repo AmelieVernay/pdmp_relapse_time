@@ -4,7 +4,7 @@ from sklearn.metrics import confusion_matrix
 
 
 # custom pandas aggregate method
-percentage = lambda x: x.sum()*100 / len(x)
+percentage = lambda x: x.sum()*100 / len([i for i in x if i is not None])
 percentage.__name__ = 'percentage'
 
 
@@ -17,6 +17,7 @@ def get_errors(data_fit, data_survival, variable, batch_num=None):
     full['T1_abs_err'] = (full['T1_true'] - full['T1_hat']).abs()
     full['T2_abs_err'] = (full['T2_true'] - full['T2_hat']).abs()
     full['relapse_time_abs_err'] = ((full['T2_true'] - full['T1_true']) - (full['T2_hat'] - full['T1_hat'])).abs()
+    full['relapse_exceeds_delta'] = np.where(full['relapse_time_abs_err'].notna(), full['relapse_time_abs_err'] > full['visit_every'], np.nan)
     full['weibull_shape_nrm_err'] = (full['weibull_shape_true'] - full['weibull_shape_hat']).abs() / full['weibull_shape_true']
     full['weibull_scale_nrm_err'] = (full['weibull_scale_true'] - full['weibull_scale_hat']).abs() / full['weibull_scale_true']
     full['relapse_hat_whereas_censored_true'] = (full['T2_hat'].notna() & full['T2_true'].isna())
@@ -35,6 +36,7 @@ def get_statistics(data, variable):
             'T1_abs_err': ['mean', 'std'],
             'T2_abs_err': [np.nanmean, np.nanstd],  # take the mean and std only if relapse predicted
             'relapse_time_abs_err': [np.nanmean, np.nanstd],
+            'relapse_exceeds_delta': percentage,
             'weibull_shape_nrm_err': 'first',
             'weibull_scale_nrm_err': 'first',
             'relapse_hat_whereas_censored_true': percentage,

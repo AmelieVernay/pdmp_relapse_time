@@ -29,8 +29,8 @@ params = {
 plt.rcParams.update(params)
 
 # simply change scenario to generate every associated figures
-scenario = 'scenario1'
-res_folder = f'./results/{scenario}'
+scenario = 'scenario1_pwr'
+res_folder = f'../results/{scenario}'
 res_stats = pd.read_csv(f'{res_folder}/xps_statistics.csv', delimiter=',')
 res_batch = pd.read_csv(f'{res_folder}/estimation_errors_last_batch.csv', delimiter=',')
 
@@ -107,7 +107,7 @@ for v in variable_range:
     )
     image_format = 'png' # e.g .png, .svg, etc.
     image_name = f'relapse_times_{scenario}_{variable}{str(v).replace(".", "")}.png'
-    plt.savefig(f'figures/{image_name}', format=image_format, dpi=250)
+    plt.savefig(f'../figures/{image_name}', format=image_format, dpi=250)
 
 
 # ------- boxplots of Weibull parameter errors -------
@@ -143,7 +143,7 @@ plt.ylim(0.000, 0.55)
 
 image_format='png'
 image_name = f'weibull_parameters_{scenario}.png'
-plt.savefig(f'figures/{image_name}', format=image_format, dpi=250)
+plt.savefig(f'../figures/{image_name}', format=image_format, dpi=250)
 
 
 # ----------- boxplots of jump time errors -----------
@@ -180,13 +180,13 @@ plt.xlabel(labels[variable][0], fontsize=25)
 plt.ylabel('Absolute error', fontsize=25)
 image_format='png'
 image_name = f'jumps_{scenario}.png'
-plt.savefig(f'figures/{image_name}', format=image_format, dpi=250)
+plt.savefig(f'../figures/{image_name}', format=image_format, dpi=250)
 
 # save number in each group to csv for tables in supp mat
 table_name = 'boxplot_counts.csv'
 counts = res_jump_errors.groupby(variable)['Error type'].count().reset_index()
 counts.rename(columns={'Error type': 'boxcount'}, inplace=True)
-counts.to_csv(f'results/{scenario}/{table_name}', index=False)
+counts.to_csv(f'../results/{scenario}/{table_name}', index=False)
 
 # ------------- lineplots of Weibull pdfs -------------
 fig = plt.figure()
@@ -223,4 +223,4 @@ ax.tick_params(axis='both', which='minor', labelsize=8)
 ax.tick_params(axis='y', which=u'both',length=0)
 image_format = 'png' # e.g .png, .svg, etc.
 image_name = f'weibull_pdfs_{scenario}_{variable}.png'
-plt.savefig(f'figures/{image_name}', format=image_format, dpi=250)
+plt.savefig(f'../figures/{image_name}', format=image_format, dpi=250)
