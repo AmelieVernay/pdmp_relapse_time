@@ -21,7 +21,7 @@ class Trajectory:
         self.y = self.y[int(start_idx):][::-1]
     
     @staticmethod
-    def not_exceeding_thresh(y, thresh=5, up_to_idx=5):
+    def not_exceeding_thresh(y, thresh=3, up_to_idx=5):
         return np.all(y[:up_to_idx] < thresh)
     
     def fit_flow_curve(self, x, y, flow, **kwargs):
