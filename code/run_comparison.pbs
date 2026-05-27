@@ -1,0 +1,41 @@
+#!/bin/bash
+#PBS -N pdmp_comparison
+#PBS -J 1-100
+#PBS -l ncpus=16
+#PBS -l mem=15GB
+#PBS -l walltime=01:00:00
+#PBS -l storage=gdata/qq78
+#PBS -P qq78
+#PBS -q normal
+#PBS -r y
+#PBS -j oe
+#PBS -o logs/
+
+# --- edit these two lines ---
+CODE_DIR=/g/data/qq78/Alice/pdmp/revised_analysis
+RESULTS_DIR=/g/data/qq78/Alice/pdmp/results
+# ----------------------------
+
+CONFIG=${CODE_DIR}/gadi/config_full.json
+
+module load python3/3.11.7
+source $HOME/venvs/pdmp_comparison/bin/activate
+
+export N_JOBS=${PBS_NCPUS}
+export MKL_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+
+mkdir -p ${RESULTS_DIR}
+mkdir -p ${PBS_O_WORKDIR}/logs
+
+echo "Task ${PBS_ARRAY_INDEX} starting on $(hostname) at $(date)"
+
+cd ${CODE_DIR}/gadi
+
+python run_one_rep.py \
+    --task-id  ${PBS_ARRAY_INDEX} \
+    --config   ${CONFIG} \
+    --out-dir  ${RESULTS_DIR}
+
+echo "Task ${PBS_ARRAY_INDEX} finished at $(date)"
