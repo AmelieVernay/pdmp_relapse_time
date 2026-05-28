@@ -12,8 +12,8 @@
 #PBS -o logs/
 
 # --- edit these two lines ---
-CODE_DIR=/g/data/qq78/Alice/pdmp/revised_analysis
-RESULTS_DIR=/g/data/qq78/Alice/pdmp/results
+CODE_DIR=XXX
+RESULTS_DIR=XXX
 # ----------------------------
 
 CONFIG=${CODE_DIR}/gadi/config_full.json
