@@ -1,7 +1,7 @@
 Estimating relapse time distribution from longitudinal biomarker trajectories using iterative regression and continuous time Markov processes
 =============================================================================================================================================
 
-This repository is the official implementation of `Estimating relapse time distribution from longitudinal biomarker trajectories using iterative regression and continuous time Markov processes <https://arxiv.org/>`_. 
+This repository is the official implementation of `Estimating relapse time distribution from longitudinal biomarker trajectories using iterative regression and continuous time Markov processes <https://www.degruyterbrill.com/document/doi/10.1515/ijb-2025-0054/html>`_. 
 
 :Authors:
     Alice Cleynen,
@@ -44,11 +44,13 @@ Citing
 
 .. code-block:: bibtex
 
-   @inproceedings{xxx,
-      author    = {xxx},
-      title     = {xxx},
-      year      = {xxx},
-      url       = {xxx}
+   @article{CleynendeSaportaVernay+2026,
+     url = {https://doi.org/10.1515/ijb-2025-0054},
+     title = {Estimating relapse time distribution from longitudinal biomarker trajectories using iterative regression and continuous time Markov processes},
+     author = {Alice Cleynen and Benoîte de Saporta and Amélie Vernay},
+     journal = {The International Journal of Biostatistics},
+     doi = {doi:10.1515/ijb-2025-0054},
+     year = {2026},
    }
 
 
